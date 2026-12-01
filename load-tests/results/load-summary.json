@@ -1,0 +1,551 @@
+{
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "isStdOutTTY": false,
+    "isStdErrTTY": false,
+    "testRunDurationMs": 180285.877081
+  },
+  "metrics": {
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0.003195,
+        "med": 0.0135,
+        "max": 111.078348,
+        "p(90)": 0.028242,
+        "p(95)": 0.037656,
+        "avg": 0.08348207271087281
+      }
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0
+      }
+    },
+    "http_req_duration{endpoint:GET /users (list)}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 912.648465,
+        "p(90)": 304.679884,
+        "p(95)": 401.4645622,
+        "avg": 92.81254191201279,
+        "min": 0.264356,
+        "med": 11.376039
+      },
+      "thresholds": {
+        "p(95)<1000": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_connecting": {
+      "values": {
+        "max": 15.043064,
+        "p(90)": 0,
+        "p(95)": 0,
+        "avg": 0.0029486037972455675,
+        "min": 0,
+        "med": 0
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_blocked": {
+      "contains": "time",
+      "values": {
+        "min": 0.000952,
+        "med": 0.003966,
+        "max": 191.907544,
+        "p(90)": 0.0075617000000000045,
+        "p(95)": 0.009237149999999986,
+        "avg": 0.016977909512914214
+      },
+      "type": "trend"
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 1,
+        "max": 99
+      }
+    },
+    "http_req_duration{endpoint:DELETE /users/:id}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 485.57674975,
+        "avg": 115.03865810858156,
+        "min": 0.311848,
+        "med": 21.398008,
+        "max": 970.79031,
+        "p(90)": 383.663504
+      },
+      "thresholds": {
+        "p(95)<1000": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_waiting": {
+      "values": {
+        "p(95)": 413.15239859999997,
+        "avg": 100.90524360601886,
+        "min": 0.152338,
+        "med": 14.1517935,
+        "max": 1070.888713,
+        "p(90)": 315.64704010000014
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.24987450631407537,
+        "min": 0.010345,
+        "med": 0.045237,
+        "max": 200.007342,
+        "p(90)": 0.0901657,
+        "p(95)": 0.13963714999999993
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 10239503,
+        "rate": 56795.924149951745
+      }
+    },
+    "data_received": {
+      "values": {
+        "count": 43562691,
+        "rate": 241631.18989308228
+      },
+      "type": "counter",
+      "contains": "data"
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 252.1218008639586,
+        "count": 45454
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 16071,
+        "rate": 89.14175785815723
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0.174661,
+        "med": 14.343085,
+        "max": 1076.065471,
+        "p(90)": 315.9683131000004,
+        "p(95)": 413.40988519999996,
+        "avg": 101.23860018504533
+      },
+      "thresholds": {
+        "p(95)<1000": {
+          "ok": true
+        }
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 493.69302815474975,
+        "min": 200.929745,
+        "med": 314.788339,
+        "max": 2574.271185,
+        "p(90)": 1019.897595,
+        "p(95)": 1300.6949685
+      }
+    },
+    "http_req_duration{endpoint:GET /users/:id}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 97.69498845939901,
+        "min": 0.245207,
+        "med": 13.394053,
+        "max": 1076.065471,
+        "p(90)": 311.980191,
+        "p(95)": 407.525225
+      },
+      "thresholds": {
+        "p(95)<1000": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 1076.065471,
+        "p(90)": 315.9683131000004,
+        "p(95)": 413.40988519999996,
+        "avg": 101.23860018504533,
+        "min": 0.174661,
+        "med": 14.343085
+      }
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 45454
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 45054,
+        "fails": 0
+      }
+    },
+    "http_req_duration{endpoint:POST /users}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0.378728,
+        "med": 15.7819565,
+        "max": 970.843129,
+        "p(90)": 313.12030949999996,
+        "p(95)": 407.74785375,
+        "avg": 100.47455115520418
+      },
+      "thresholds": {
+        "p(95)<1000": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{endpoint:PUT /users/:id}": {
+      "contains": "time",
+      "values": {
+        "avg": 115.80990899953551,
+        "min": 0.452348,
+        "med": 25.308804000000002,
+        "max": 1070.92709,
+        "p(90)": 377.9148795,
+        "p(95)": 486.64838575
+      },
+      "thresholds": {
+        "p(95)<1000": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "max": 100,
+        "value": 100,
+        "min": 100
+      }
+    },
+    "crud_cycle_duration": {
+      "values": {
+        "max": 2368,
+        "p(90)": 1124.5,
+        "p(95)": 1391.25,
+        "avg": 428.89684014869886,
+        "min": 2,
+        "med": 296.5
+      },
+      "type": "trend",
+      "contains": "default"
+    }
+  },
+  "setup_data": {
+    "ids": [
+      5986,
+      5987,
+      5988,
+      5989,
+      5990,
+      5991,
+      5992,
+      5993,
+      5994,
+      5995,
+      5996,
+      5997,
+      5998,
+      5999,
+      6000,
+      6001,
+      6002,
+      6003,
+      6004,
+      6005,
+      6006,
+      6007,
+      6008,
+      6009,
+      6010,
+      6011,
+      6012,
+      6013,
+      6014,
+      6015,
+      6016,
+      6017,
+      6018,
+      6019,
+      6020,
+      6021,
+      6022,
+      6023,
+      6024,
+      6025,
+      6026,
+      6027,
+      6028,
+      6029,
+      6030,
+      6031,
+      6032,
+      6033,
+      6034,
+      6035,
+      6036,
+      6037,
+      6038,
+      6039,
+      6040,
+      6041,
+      6042,
+      6043,
+      6044,
+      6045,
+      6046,
+      6047,
+      6048,
+      6049,
+      6050,
+      6051,
+      6052,
+      6053,
+      6054,
+      6055,
+      6056,
+      6057,
+      6058,
+      6059,
+      6060,
+      6061,
+      6062,
+      6063,
+      6064,
+      6065,
+      6066,
+      6067,
+      6068,
+      6069,
+      6070,
+      6071,
+      6072,
+      6073,
+      6074,
+      6075,
+      6076,
+      6077,
+      6078,
+      6079,
+      6080,
+      6081,
+      6082,
+      6083,
+      6084,
+      6085,
+      6086,
+      6087,
+      6088,
+      6089,
+      6090,
+      6091,
+      6092,
+      6093,
+      6094,
+      6095,
+      6096,
+      6097,
+      6098,
+      6099,
+      6100,
+      6101,
+      6102,
+      6103,
+      6104,
+      6105,
+      6106,
+      6107,
+      6108,
+      6109,
+      6110,
+      6111,
+      6112,
+      6113,
+      6114,
+      6115,
+      6116,
+      6117,
+      6118,
+      6119,
+      6120,
+      6121,
+      6122,
+      6123,
+      6124,
+      6125,
+      6126,
+      6127,
+      6128,
+      6129,
+      6130,
+      6131,
+      6132,
+      6133,
+      6134,
+      6135,
+      6136,
+      6137,
+      6138,
+      6139,
+      6140,
+      6141,
+      6142,
+      6143,
+      6144,
+      6145,
+      6146,
+      6147,
+      6148,
+      6149,
+      6150,
+      6151,
+      6152,
+      6153,
+      6154,
+      6155,
+      6156,
+      6157,
+      6158,
+      6159,
+      6160,
+      6161,
+      6162,
+      6163,
+      6164,
+      6165,
+      6166,
+      6167,
+      6168,
+      6169,
+      6170,
+      6171,
+      6172,
+      6173,
+      6174,
+      6175,
+      6176,
+      6177,
+      6178,
+      6179,
+      6180,
+      6181,
+      6182,
+      6183,
+      6184,
+      6185
+    ]
+  },
+  "root_group": {
+    "groups": [],
+    "checks": [
+        {
+          "passes": 6456,
+          "fails": 0,
+          "name": "POST /users: status 201",
+          "path": "::POST /users: status 201",
+          "id": "9b904e3893487169c93e7f1108bb5fd0"
+        },
+        {
+          "fails": 0,
+          "name": "GET /users/:id: status 200",
+          "path": "::GET /users/:id: status 200",
+          "id": "9c8dd0e1fd431114ff0e3bce13476bc0",
+          "passes": 16071
+        },
+        {
+          "name": "PUT /users/:id: status 200",
+          "path": "::PUT /users/:id: status 200",
+          "id": "2efed50ae37c79581173511db5057fa3",
+          "passes": 6456,
+          "fails": 0
+        },
+        {
+          "name": "DELETE /users/:id: status 204",
+          "path": "::DELETE /users/:id: status 204",
+          "id": "f187e466ecb64c38d6d338a4f95f8f93",
+          "passes": 6456,
+          "fails": 0
+        },
+        {
+          "name": "GET /users (list): status 200",
+          "path": "::GET /users (list): status 200",
+          "id": "8d323ebe7738beb89d126bdf14367b20",
+          "passes": 9615,
+          "fails": 0
+        }
+      ],
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e"
+  }
+}

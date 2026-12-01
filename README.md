@@ -63,6 +63,13 @@ To execute the unit tests for the dynamic age calculation logic:
 go test ./internal/service/... -v
 ```
 
+### Load Testing
+
+k6 scripts covering all five endpoints live in `load-tests/` (staged profile:
+10 → 50 → 100 VUs). See `load-tests/README.md` for how to run them and for
+the measured results (local-only: 252 req/s, p95 413 ms, 0% errors at
+100 VUs against the secured build).
+
 To run the full security regression suite (vet, tests, govulncheck, and live
 probes against a locally running server):
 
