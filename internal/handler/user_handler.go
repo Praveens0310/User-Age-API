@@ -21,7 +21,7 @@ type UserHandler struct {
 
 func NewUserHandler(svc service.UserService) *UserHandler {
 	v := validator.New()
-	
+
 	// Custom validation for date logic
 	_ = v.RegisterValidation("datetime", func(fl validator.FieldLevel) bool {
 		dateStr := fl.Field().String()
@@ -43,22 +43,32 @@ func NewUserHandler(svc service.UserService) *UserHandler {
 	}
 }
 
+// fail returns a generic error to the client together with the request ID
+// (OWASP A05, CWE-209). Internal details are never sent; callers log them
+// server-side before calling fail.
+func (h *UserHandler) fail(c *fiber.Ctx, status int, msg string) error {
+	reqID, _ := c.Locals("requestid").(string)
+	return c.Status(status).JSON(models.ErrorResponse{Error: msg, RequestID: reqID})
+}
+
 func (h *UserHandler) CreateUser(c *fiber.Ctx) error {
 	var req models.CreateUserRequest
 	if err := c.BodyParser(&req); err != nil {
 		logger.Log.Warn("Invalid request body", zap.Error(err))
-		return c.Status(fiber.StatusBadRequest).JSON(models.ErrorResponse{Error: "Invalid JSON format"})
+		return h.fail(c, fiber.StatusBadRequest, "Invalid JSON format")
 	}
 
 	if err := h.validate.Struct(req); err != nil {
+		// Validator detail (field names, failed tags) goes to the log only;
+		// clients get a generic message.
 		logger.Log.Warn("Validation failed", zap.Error(err))
-		return c.Status(fiber.StatusBadRequest).JSON(models.ErrorResponse{Error: "Validation failed: " + err.Error()})
+		return h.fail(c, fiber.StatusBadRequest, "Validation failed")
 	}
 
 	res, err := h.svc.CreateUser(c.Context(), req)
 	if err != nil {
 		logger.Log.Error("Failed to create user", zap.Error(err))
-		return c.Status(fiber.StatusInternalServerError).JSON(models.ErrorResponse{Error: "Failed to create user"})
+		return h.fail(c, fiber.StatusInternalServerError, "Failed to create user")
 	}
 
 	logger.Log.Info("User created", zap.Int32("id", res.ID))
@@ -69,16 +79,16 @@ func (h *UserHandler) GetUser(c *fiber.Ctx) error {
 	idParam := c.Params("id")
 	id, err := strconv.Atoi(idParam)
 	if err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(models.ErrorResponse{Error: "Invalid user ID"})
+		return h.fail(c, fiber.StatusBadRequest, "Invalid user ID")
 	}
 
 	res, err := h.svc.GetUser(c.Context(), int32(id))
 	if err != nil {
 		if err == sql.ErrNoRows {
-			return c.Status(fiber.StatusNotFound).JSON(models.ErrorResponse{Error: "User not found"})
+			return h.fail(c, fiber.StatusNotFound, "User not found")
 		}
 		logger.Log.Error("Failed to get user", zap.Error(err), zap.Int("id", id))
-		return c.Status(fiber.StatusInternalServerError).JSON(models.ErrorResponse{Error: "Failed to get user"})
+		return h.fail(c, fiber.StatusInternalServerError, "Failed to get user")
 	}
 
 	return c.Status(fiber.StatusOK).JSON(res)
@@ -88,31 +98,32 @@ func (h *UserHandler) UpdateUser(c *fiber.Ctx) error {
 	idParam := c.Params("id")
 	id, err := strconv.Atoi(idParam)
 	if err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(models.ErrorResponse{Error: "Invalid user ID"})
+		return h.fail(c, fiber.StatusBadRequest, "Invalid user ID")
 	}
 
 	var req models.UpdateUserRequest
 	if err := c.BodyParser(&req); err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(models.ErrorResponse{Error: "Invalid JSON format"})
+		return h.fail(c, fiber.StatusBadRequest, "Invalid JSON format")
 	}
 
 	if err := h.validate.Struct(req); err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(models.ErrorResponse{Error: "Validation failed: " + err.Error()})
+		logger.Log.Warn("Validation failed", zap.Error(err))
+		return h.fail(c, fiber.StatusBadRequest, "Validation failed")
 	}
 
 	// Check if user exists first
 	_, err = h.svc.GetUser(c.Context(), int32(id))
 	if err != nil {
 		if err == sql.ErrNoRows {
-			return c.Status(fiber.StatusNotFound).JSON(models.ErrorResponse{Error: "User not found"})
+			return h.fail(c, fiber.StatusNotFound, "User not found")
 		}
-		return c.Status(fiber.StatusInternalServerError).JSON(models.ErrorResponse{Error: "Failed to verify user"})
+		return h.fail(c, fiber.StatusInternalServerError, "Failed to verify user")
 	}
 
 	res, err := h.svc.UpdateUser(c.Context(), int32(id), req)
 	if err != nil {
 		logger.Log.Error("Failed to update user", zap.Error(err), zap.Int("id", id))
-		return c.Status(fiber.StatusInternalServerError).JSON(models.ErrorResponse{Error: "Failed to update user"})
+		return h.fail(c, fiber.StatusInternalServerError, "Failed to update user")
 	}
 
 	logger.Log.Info("User updated", zap.Int32("id", res.ID))
@@ -123,21 +134,21 @@ func (h *UserHandler) DeleteUser(c *fiber.Ctx) error {
 	idParam := c.Params("id")
 	id, err := strconv.Atoi(idParam)
 	if err != nil {
-		return c.Status(fiber.StatusBadRequest).JSON(models.ErrorResponse{Error: "Invalid user ID"})
+		return h.fail(c, fiber.StatusBadRequest, "Invalid user ID")
 	}
 
 	// Check if user exists first
 	_, err = h.svc.GetUser(c.Context(), int32(id))
 	if err != nil {
 		if err == sql.ErrNoRows {
-			return c.Status(fiber.StatusNotFound).JSON(models.ErrorResponse{Error: "User not found"})
+			return h.fail(c, fiber.StatusNotFound, "User not found")
 		}
-		return c.Status(fiber.StatusInternalServerError).JSON(models.ErrorResponse{Error: "Failed to verify user"})
+		return h.fail(c, fiber.StatusInternalServerError, "Failed to verify user")
 	}
 
 	if err := h.svc.DeleteUser(c.Context(), int32(id)); err != nil {
 		logger.Log.Error("Failed to delete user", zap.Error(err), zap.Int("id", id))
-		return c.Status(fiber.StatusInternalServerError).JSON(models.ErrorResponse{Error: "Failed to delete user"})
+		return h.fail(c, fiber.StatusInternalServerError, "Failed to delete user")
 	}
 
 	logger.Log.Info("User deleted", zap.Int("id", id))
@@ -160,7 +171,7 @@ func (h *UserHandler) ListUsers(c *fiber.Ctx) error {
 	res, err := h.svc.ListUsers(c.Context(), int32(limit), int32(offset))
 	if err != nil {
 		logger.Log.Error("Failed to list users", zap.Error(err))
-		return c.Status(fiber.StatusInternalServerError).JSON(models.ErrorResponse{Error: "Failed to list users"})
+		return h.fail(c, fiber.StatusInternalServerError, "Failed to list users")
 	}
 
 	return c.Status(fiber.StatusOK).JSON(res)

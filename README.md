@@ -14,14 +14,20 @@ A RESTful API built with Go for managing users. The API stores user data (name, 
 
 ## Tech Stack
 
-- Go 1.21
-- GoFiber
+- Go 1.22
+- GoFiber v2.52.9
 - PostgreSQL
 - SQLC
 - Uber Zap
 - go-playground/validator
 
 ## Getting Started
+
+> **Security:** the API now requires an API key on every request
+> (`X-API-Key` header) and refuses to start without `DB_DSN` and `API_KEY`
+> set — there are no default credentials. See [docs/SECURITY.md](docs/SECURITY.md)
+> for the full OWASP hardening notes. Copy `.env.example` to `.env` and fill
+> in real values first.
 
 ### Running with Docker Compose (Recommended)
 
@@ -37,10 +43,12 @@ The database migrations will run automatically on startup. The API will be avail
 
 1. Start a local PostgreSQL database instance and create a database named `userdb`.
 2. Apply the migration located in `db/migrations/000001_create_users_table.up.sql`.
-3. Set your environment variables (or use the defaults):
+3. Set your environment variables (required — no defaults for secrets):
    ```bash
-   export DB_DSN="postgres://user:password@localhost:5432/userdb?sslmode=disable"
-   export PORT="3000"
+   export DB_DSN="postgres://myuser:<password>@localhost:5432/userdb?sslmode=disable"
+   export API_KEY="<a long random key, e.g. output of: openssl rand -hex 32>"
+   export PORT="3000"              # optional, default 3000
+   export RATE_LIMIT_RPM="100"     # optional, default 100 requests/minute/IP
    ```
 4. Run the server:
    ```bash
@@ -55,7 +63,16 @@ To execute the unit tests for the dynamic age calculation logic:
 go test ./internal/service/... -v
 ```
 
+To run the full security regression suite (vet, tests, govulncheck, and live
+probes against a locally running server):
+
+```bash
+bash scripts/security_checks.sh
+```
+
 ## API Endpoints
+
+All endpoints require the `X-API-Key` header (see [Security](#security)).
 
 ### 1. Create a User
 **POST** `/users`
@@ -129,6 +146,20 @@ go test ./internal/service/... -v
   }
 ]
 ```
+
+## Security
+
+Hardened against the OWASP Top 10 — see [docs/SECURITY.md](docs/SECURITY.md)
+for the full issue → fix → verification mapping, curl before/after evidence,
+and honest limits:
+
+- **No default credentials** — the server fails fast without `DB_DSN` and `API_KEY`; secrets live in `.env` (gitignored), never in code or compose files.
+- **API-key auth** on all endpoints (`X-API-Key`, constant-time comparison).
+- **Rate limiting** — 100 req/min/IP by default, via `RATE_LIMIT_RPM`.
+- **Security headers** on every response (CSP, `X-Frame-Options`, HSTS, …).
+- **Generic error responses** with a `request_id`; internals stay in server logs.
+- **Input validation** — `name` max 100 chars, 64 KiB body limit, server timeouts.
+- **Dependency scanning** — `govulncheck` run; Fiber and brotli upgraded to fixed versions (see `docs/SECURITY.md` for the residual stdlib findings, which need a newer Go toolchain).
 
 ## Project Structure
 

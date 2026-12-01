@@ -1,0 +1,9 @@
+# Local environment files — may contain real secrets. Never commit.
+.env
+
+# Binaries / build output
+server
+*.exe
+
+# Go
+*.test
